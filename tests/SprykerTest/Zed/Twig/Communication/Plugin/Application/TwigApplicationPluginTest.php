@@ -12,6 +12,7 @@ use Spryker\Service\Container\ContainerInterface;
 use Spryker\Shared\Twig\Extender\FilterExtenderInterface;
 use Spryker\Shared\Twig\Extender\UndefinedCallableFallbackExtender;
 use Spryker\Shared\Twig\Loader\FilesystemLoaderInterface;
+use Spryker\Shared\Twig\TwigConfig as SharedTwigConfig;
 use Spryker\Shared\TwigExtension\Dependency\Plugin\TwigLoaderPluginInterface;
 use Spryker\Shared\TwigExtension\Dependency\Plugin\TwigPluginInterface;
 use Spryker\Zed\Twig\Communication\Plugin\Application\TwigApplicationPlugin;
@@ -88,7 +89,7 @@ class TwigApplicationPluginTest extends Unit
         [$twig, $container] = $this->invokeTwigServiceClosureWithContainer();
 
         // Assert
-        $this->assertSame($container, $twig->getGlobals()['app']);
+        $this->assertSame($container, $twig->getGlobals()[SharedTwigConfig::GLOBAL_VARIABLE_NAME_APPLICATION]);
     }
 
     public function testTwigServiceShouldRegisterConfigurationValueFunction(): void

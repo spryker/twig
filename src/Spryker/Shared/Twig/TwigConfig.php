@@ -14,6 +14,32 @@ use Twig\Cache\FilesystemCache;
 class TwigConfig extends AbstractSharedConfig
 {
     /**
+     * Specification:
+     * - Name of the Twig filter that executes another filter by name when it exists, for example `{{ value|executeFilterIfExists('money') }}`.
+     *
+     * @api
+     */
+    public const string FILTER_NAME_EXECUTE_FILTER_IF_EXISTS = 'executeFilterIfExists';
+
+    /**
+     * Specification:
+     * - Name of the Twig global that holds the application container in Zed and Yves templates, for example `{{ app.request }}`.
+     *
+     * @api
+     */
+    public const string GLOBAL_VARIABLE_NAME_APPLICATION = 'app';
+
+    /**
+     * Specification:
+     * - Output of the Twig sandbox in place of an output expression, such as `{{ constant('PHP_VERSION') }}`, that the sandbox restricts.
+     * - Output of the Twig sandbox in place of the whole content when a restricted tag or a restricted call outside of an output expression is used.
+     * - Not rendered in debug mode of the Twig environment, where the sandbox throws the security error instead.
+     *
+     * @api
+     */
+    public const string SANDBOX_ACCESS_RESTRICTED_OUTPUT = 'ACCESS RESTRICTED';
+
+    /**
      * @var string
      */
     protected const THEME_NAME_DEFAULT = 'default';

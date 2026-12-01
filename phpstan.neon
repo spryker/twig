@@ -12,6 +12,7 @@ parameters:
         - '#Else branch is unreachable because previous condition is always true#'
         - '#Call to function method_exists\(\) with .Twig\\\\Extension.* and .* will always evaluate to false.#'
         - '#Call to an undefined static method Twig\\Extension\\CoreExtension\:\:.+\(\).#'
+        - '#Call to an undefined method Spryker\\Shared\\Kernel\\AbstractBundleConfig\:\:getTwigSandbox.+\(\).#'
         -
             identifier: missingType.iterableValue
         -

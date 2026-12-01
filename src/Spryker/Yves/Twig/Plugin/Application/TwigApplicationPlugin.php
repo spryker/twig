@@ -9,6 +9,7 @@ namespace Spryker\Yves\Twig\Plugin\Application;
 
 use Spryker\Service\Container\ContainerInterface;
 use Spryker\Shared\ApplicationExtension\Dependency\Plugin\ApplicationPluginInterface;
+use Spryker\Shared\Twig\TwigConfig as SharedTwigConfig;
 use Spryker\Yves\Kernel\AbstractPlugin;
 use Twig\Environment;
 use Twig\Loader\ChainLoader;
@@ -57,7 +58,7 @@ class TwigApplicationPlugin extends AbstractPlugin implements ApplicationPluginI
             $twigLoader = $this->getChainLoader();
             $twigOptions = $this->getTwigOptions($container);
             $twig = new Environment($twigLoader, $twigOptions);
-            $twig->addGlobal('app', $container);
+            $twig->addGlobal(SharedTwigConfig::GLOBAL_VARIABLE_NAME_APPLICATION, $container);
 
             $twig = $this->addGlobalTwigFilters($twig);
 

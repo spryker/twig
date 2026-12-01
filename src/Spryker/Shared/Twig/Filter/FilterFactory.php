@@ -7,6 +7,7 @@
 
 namespace Spryker\Shared\Twig\Filter;
 
+use Spryker\Shared\Twig\TwigConfig;
 use Twig\Environment;
 use Twig\TwigFilter;
 
@@ -15,7 +16,7 @@ class FilterFactory implements FilterFactoryInterface
     /**
      * @var string
      */
-    protected const EXECUTE_FILTER_IF_EXISTS_FILTER_NAME = 'executeFilterIfExists';
+    protected const EXECUTE_FILTER_IF_EXISTS_FILTER_NAME = TwigConfig::FILTER_NAME_EXECUTE_FILTER_IF_EXISTS;
 
     public function createExecuteFilterIfExistsFilter(Environment $twig): TwigFilter
     {
